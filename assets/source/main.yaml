@@ -1,3 +1,7 @@
+substitutions:
+  # Vittil crash reports: the project key from Settings in the Vittil app
+  vittil_project_key: "ecr_your_project_key"
+
 esphome:
   name: "s1-pro-multi-sense"
   friendly_name: "S1 Pro Multi Sense"
@@ -156,6 +160,13 @@ external_components:
       ref: main
       path: assets/source/components
     components: [s1_pro]
+  - source: github://vittil-io/vittil
+    components: [vittil]
+
+# Crash reports: when the firmware panics the coredump is kept in flash and sent to
+# app.vittil.io on the next boot, decoded there against this build's ELF.
+vittil:
+  project_key: ${vittil_project_key}
 
 dashboard_import:
   package_import_url: github://sensy-one/S1-Pro-Multi-Sense/assets/source/main.yaml@main
